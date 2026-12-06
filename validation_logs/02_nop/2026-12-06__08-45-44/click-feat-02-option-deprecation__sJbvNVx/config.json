@@ -1,0 +1,15 @@
+{
+    "task": {
+        "path": "tasks\\click-feat-02-option-deprecation"
+    },
+    "trial_name": "click-feat-02-option-deprecation__sJbvNVx",
+    "trials_dir": "validation_logs\\02_nop\\2026-12-06__08-45-44",
+    "agent": {
+        "name": "nop"
+    },
+    "environment": {
+        "type": "docker",
+        "delete": false
+    },
+    "job_id": "b384ad14-d991-43c7-ac60-3010bfa525d3"
+}

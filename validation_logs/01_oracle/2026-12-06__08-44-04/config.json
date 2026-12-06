@@ -1,0 +1,13 @@
+{
+    "job_name": "2026-12-06__08-44-04",
+    "jobs_dir": "validation_logs\\01_oracle",
+    "environment": {
+        "type": "docker",
+        "delete": false
+    },
+    "tasks": [
+        {
+            "path": "tasks\\click-feat-01-env-prefix-list"
+        }
+    ]
+}

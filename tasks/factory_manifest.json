@@ -1,0 +1,27 @@
+[
+  {
+    "task": "click-feat-01-env-prefix-list",
+    "base_commit": "934813e4d421071a1b3db3973c02fe2721359a6e",
+    "status": "verified"
+  },
+  {
+    "task": "click-feat-02-option-deprecation",
+    "base_commit": "934813e4d421071a1b3db3973c02fe2721359a6e",
+    "status": "verified"
+  },
+  {
+    "task": "click-feat-03-choice-aliases",
+    "base_commit": "934813e4d421071a1b3db3973c02fe2721359a6e",
+    "status": "verified"
+  },
+  {
+    "task": "click-feat-04-json-help-output",
+    "base_commit": "934813e4d421071a1b3db3973c02fe2721359a6e",
+    "status": "verified"
+  },
+  {
+    "task": "click-feat-05-envvar-delimiter",
+    "base_commit": "934813e4d421071a1b3db3973c02fe2721359a6e",
+    "status": "verified"
+  }
+]

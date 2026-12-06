@@ -1,0 +1,15 @@
+{
+    "task": {
+        "path": "tasks\\click-feat-04-json-help-output"
+    },
+    "trial_name": "click-feat-04-json-help-output__cLmzV55",
+    "trials_dir": "validation_logs\\04_nop\\2026-12-06__08-47-52",
+    "agent": {
+        "name": "nop"
+    },
+    "environment": {
+        "type": "docker",
+        "delete": false
+    },
+    "job_id": "dd442d8d-523f-4b63-91d0-33f8b1e54da2"
+}

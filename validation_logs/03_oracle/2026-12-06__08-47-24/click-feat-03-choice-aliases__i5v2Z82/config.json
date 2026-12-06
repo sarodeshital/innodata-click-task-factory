@@ -1,0 +1,12 @@
+{
+    "task": {
+        "path": "tasks\\click-feat-03-choice-aliases"
+    },
+    "trial_name": "click-feat-03-choice-aliases__i5v2Z82",
+    "trials_dir": "validation_logs\\03_oracle\\2026-12-06__08-47-24",
+    "environment": {
+        "type": "docker",
+        "delete": false
+    },
+    "job_id": "dd98c92e-3e13-4dab-8f7f-189bc86dde82"
+}

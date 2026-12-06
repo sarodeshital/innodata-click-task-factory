@@ -1,0 +1,4 @@
+[
+  "tests/test_feature.py::test_argument_transform",
+  "tests/test_feature.py::test_argument_transform_with_callback"
+]

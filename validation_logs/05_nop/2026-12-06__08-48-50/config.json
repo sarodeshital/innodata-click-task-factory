@@ -1,0 +1,17 @@
+{
+    "jobs_dir": "validation_logs\\05_nop",
+    "environment": {
+        "type": "docker",
+        "delete": false
+    },
+    "agents": [
+        {
+            "name": "nop"
+        }
+    ],
+    "tasks": [
+        {
+            "path": "tasks\\click-feat-05-envvar-delimiter"
+        }
+    ]
+}

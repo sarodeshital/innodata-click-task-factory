@@ -1,0 +1,12 @@
+{
+    "jobs_dir": "validation_logs\\03_oracle",
+    "environment": {
+        "type": "docker",
+        "delete": false
+    },
+    "tasks": [
+        {
+            "path": "tasks\\click-feat-03-choice-aliases"
+        }
+    ]
+}

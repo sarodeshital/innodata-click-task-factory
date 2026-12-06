@@ -1,0 +1,109 @@
+........................................................................ [ 63%]
+.........................................                                [100%]
+113 passed in 0.27s
+FF                                                                       [100%]
+=================================== FAILURES ===================================
+________________________ test_version_option_uppercase _________________________
+
+    def test_version_option_uppercase():
+        @click.command()
+>       @click.version_option(version="1.2.3", prog_name="MyCLI", uppercase=True)
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/test_feature.py:7: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+src/click/decorators.py:365: in decorator
+    _param_memo(f, cls(param_decls, **attrs))
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <[AttributeError("'Option' object has no attribute 'name'") raised in repr()] Option object at 0x7f947a1f7f50>
+param_decls = ('--version',), show_default = None, prompt = False
+confirmation_prompt = False, prompt_required = True, hide_input = False
+is_flag = True, flag_value = None, multiple = False, count = False
+allow_from_autoenv = True, type = None, help = 'Show the version and exit.'
+hidden = False, show_choices = True, show_envvar = False
+attrs = {'uppercase': True, 'expose_value': False, 'is_eager': True, 'callback': <function version_option.<locals>.callback at 0x7f947a209c60>}
+
+    def __init__(
+        self,
+        param_decls: t.Optional[t.Sequence[str]] = None,
+        show_default: t.Union[bool, str, None] = None,
+        prompt: t.Union[bool, str] = False,
+        confirmation_prompt: t.Union[bool, str] = False,
+        prompt_required: bool = True,
+        hide_input: bool = False,
+        is_flag: t.Optional[bool] = None,
+        flag_value: t.Optional[t.Any] = None,
+        multiple: bool = False,
+        count: bool = False,
+        allow_from_autoenv: bool = True,
+        type: t.Optional[t.Union[types.ParamType, t.Any]] = None,
+        help: t.Optional[str] = None,
+        hidden: bool = False,
+        show_choices: bool = True,
+        show_envvar: bool = False,
+        **attrs: t.Any,
+    ) -> None:
+        if help:
+            help = inspect.cleandoc(help)
+    
+        default_is_missing = "default" not in attrs
+>       super().__init__(param_decls, type=type, multiple=multiple, **attrs)
+E       TypeError: Parameter.__init__() got an unexpected keyword argument 'uppercase'
+
+src/click/core.py:2539: TypeError
+_______________________ test_version_option_default_case _______________________
+
+    def test_version_option_default_case():
+        @click.command()
+>       @click.version_option(version="1.2.3", prog_name="MyCLI", uppercase=False)
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/test_feature.py:19: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+src/click/decorators.py:365: in decorator
+    _param_memo(f, cls(param_decls, **attrs))
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <[AttributeError("'Option' object has no attribute 'name'") raised in repr()] Option object at 0x7f947a225fd0>
+param_decls = ('--version',), show_default = None, prompt = False
+confirmation_prompt = False, prompt_required = True, hide_input = False
+is_flag = True, flag_value = None, multiple = False, count = False
+allow_from_autoenv = True, type = None, help = 'Show the version and exit.'
+hidden = False, show_choices = True, show_envvar = False
+attrs = {'uppercase': False, 'expose_value': False, 'is_eager': True, 'callback': <function version_option.<locals>.callback at 0x7f947a209760>}
+
+    def __init__(
+        self,
+        param_decls: t.Optional[t.Sequence[str]] = None,
+        show_default: t.Union[bool, str, None] = None,
+        prompt: t.Union[bool, str] = False,
+        confirmation_prompt: t.Union[bool, str] = False,
+        prompt_required: bool = True,
+        hide_input: bool = False,
+        is_flag: t.Optional[bool] = None,
+        flag_value: t.Optional[t.Any] = None,
+        multiple: bool = False,
+        count: bool = False,
+        allow_from_autoenv: bool = True,
+        type: t.Optional[t.Union[types.ParamType, t.Any]] = None,
+        help: t.Optional[str] = None,
+        hidden: bool = False,
+        show_choices: bool = True,
+        show_envvar: bool = False,
+        **attrs: t.Any,
+    ) -> None:
+        if help:
+            help = inspect.cleandoc(help)
+    
+        default_is_missing = "default" not in attrs
+>       super().__init__(param_decls, type=type, multiple=multiple, **attrs)
+E       TypeError: Parameter.__init__() got an unexpected keyword argument 'uppercase'
+
+src/click/core.py:2539: TypeError
+=========================== short test summary info ============================
+FAILED tests/test_feature.py::test_version_option_uppercase - TypeError: Para...
+FAILED tests/test_feature.py::test_version_option_default_case - TypeError: P...
+2 failed in 0.15s

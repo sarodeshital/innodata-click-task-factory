@@ -1,0 +1,12 @@
+{
+    "task": {
+        "path": "tasks\\click-feat-04-json-help-output"
+    },
+    "trial_name": "click-feat-04-json-help-output__iEKQ6Au",
+    "trials_dir": "validation_logs\\04_oracle\\2026-12-06__08-48-20",
+    "environment": {
+        "type": "docker",
+        "delete": false
+    },
+    "job_id": "d1d491cf-fc76-4c7f-8648-a83b54ccef36"
+}

@@ -1,0 +1,1 @@
+Extend click.Choice with an optional `aliases: t.Mapping[str, str] | None = None` parameter. When provided, input values matching a key in `aliases` map to the corresponding canonical value defined in the dictionary values, respecting case sensitivity and token normalization rules.

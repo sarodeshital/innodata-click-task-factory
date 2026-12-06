@@ -1,0 +1,17 @@
+.................                                                        [100%]
+17 passed in 0.06s
+F                                                                        [100%]
+=================================== FAILURES ===================================
+____________________ test_help_formatter_write_json_summary ____________________
+
+    def test_help_formatter_write_json_summary():
+        formatter = HelpFormatter()
+        rows = [("--foo", "Foo option help"), ("--bar", "Bar option help")]
+>       json_output = formatter.write_json_summary(rows)
+                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       AttributeError: 'HelpFormatter' object has no attribute 'write_json_summary'
+
+tests/test_feature.py:7: AttributeError
+=========================== short test summary info ============================
+FAILED tests/test_feature.py::test_help_formatter_write_json_summary - Attrib...
+1 failed in 0.03s

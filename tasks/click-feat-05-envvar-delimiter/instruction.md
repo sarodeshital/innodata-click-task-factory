@@ -1,0 +1,1 @@
+Add a `transform: Callable[[Any], Any] | None = None` keyword parameter to `click.argument(...)` decorator that wraps any existing callback to post-process the parsed argument value. When `transform` is provided, it receives the parsed value (and any existing callback result) and returns the transformed value.

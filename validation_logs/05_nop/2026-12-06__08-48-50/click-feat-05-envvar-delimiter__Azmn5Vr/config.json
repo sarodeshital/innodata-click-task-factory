@@ -1,0 +1,15 @@
+{
+    "task": {
+        "path": "tasks\\click-feat-05-envvar-delimiter"
+    },
+    "trial_name": "click-feat-05-envvar-delimiter__Azmn5Vr",
+    "trials_dir": "validation_logs\\05_nop\\2026-12-06__08-48-50",
+    "agent": {
+        "name": "nop"
+    },
+    "environment": {
+        "type": "docker",
+        "delete": false
+    },
+    "job_id": "8de35426-7cdf-4493-b9a7-bb4407cd0b71"
+}

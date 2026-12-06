@@ -1,0 +1,1 @@
+Add an `uppercase: bool = False` keyword parameter to `click.version_option`. When `uppercase=True`, the rendered version output string (generated via the `message` format) must be converted to uppercase before it is printed via `echo` and the program exits.

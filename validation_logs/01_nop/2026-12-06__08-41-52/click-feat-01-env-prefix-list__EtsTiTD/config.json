@@ -1,0 +1,15 @@
+{
+    "task": {
+        "path": "tasks\\click-feat-01-env-prefix-list"
+    },
+    "trial_name": "click-feat-01-env-prefix-list__EtsTiTD",
+    "trials_dir": "validation_logs\\01_nop\\2026-12-06__08-41-52",
+    "agent": {
+        "name": "nop"
+    },
+    "environment": {
+        "type": "docker",
+        "delete": false
+    },
+    "job_id": "2cdaf75d-3cdd-4023-ba28-483f20d0eb48"
+}

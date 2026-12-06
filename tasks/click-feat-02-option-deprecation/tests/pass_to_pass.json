@@ -1,0 +1,17 @@
+[
+  "tests/test_options.py::test_prefixes",
+  "tests/test_options.py::test_invalid_option",
+  "tests/test_options.py::test_invalid_nargs",
+  "tests/test_options.py::test_nargs_tup_composite_mult",
+  "tests/test_options.py::test_counting",
+  "tests/test_options.py::test_unknown_options[--foo]",
+  "tests/test_options.py::test_unknown_options[-f]",
+  "tests/test_options.py::test_suggest_possible_options[--cat-Did you mean --count?]",
+  "tests/test_options.py::test_suggest_possible_options[--bounds-(Possible options: --bound, --count)]",
+  "tests/test_options.py::test_suggest_possible_options[--bount-(Possible options: --bound, --count)]",
+  "tests/test_options.py::test_multiple_required",
+  "tests/test_options.py::test_init_good_default_list[True-1-default0]",
+  "tests/test_options.py::test_init_good_default_list[True-1-default1]",
+  "tests/test_options.py::test_init_good_default_list[False-2-default2]",
+  "tests/test_options.py::test_init_good_default_list[True-2-default3]"
+]

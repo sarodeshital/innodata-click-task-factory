@@ -1,0 +1,85 @@
+....................................                                     [100%]
+36 passed in 0.24s
+FF                                                                       [100%]
+=================================== FAILURES ===================================
+___________________________ test_argument_transform ____________________________
+
+    def test_argument_transform():
+        @click.command()
+>       @click.argument("val", transform=lambda x: x.upper())
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/test_feature.py:7: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+src/click/decorators.py:337: in decorator
+    _param_memo(f, cls(param_decls, **attrs))
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <[AttributeError("'Argument' object has no attribute 'name'") raised in repr()] Argument object at 0x7f0cb25d7510>
+param_decls = ('val',), required = True
+attrs = {'transform': <function test_argument_transform.<locals>.<lambda> at 0x7f0cb25b9a80>}
+
+    def __init__(
+        self,
+        param_decls: t.Sequence[str],
+        required: t.Optional[bool] = None,
+        **attrs: t.Any,
+    ) -> None:
+        if required is None:
+            if attrs.get("default") is not None:
+                required = False
+            else:
+                required = attrs.get("nargs", 1) > 0
+    
+        if "multiple" in attrs:
+            raise TypeError("__init__() got an unexpected keyword argument 'multiple'.")
+    
+>       super().__init__(param_decls, required=required, **attrs)
+E       TypeError: Parameter.__init__() got an unexpected keyword argument 'transform'
+
+src/click/core.py:2999: TypeError
+____________________ test_argument_transform_with_callback _____________________
+
+    def test_argument_transform_with_callback():
+        def my_callback(ctx, param, value):
+            return value * 2
+    
+        @click.command()
+>       @click.argument("val", callback=my_callback, transform=lambda x: x + "!")
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/test_feature.py:22: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+src/click/decorators.py:337: in decorator
+    _param_memo(f, cls(param_decls, **attrs))
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <[AttributeError("'Argument' object has no attribute 'name'") raised in repr()] Argument object at 0x7f0cb25c1690>
+param_decls = ('val',), required = True
+attrs = {'callback': <function test_argument_transform_with_callback.<locals>.my_callback at 0x7f0cb25b9120>, 'transform': <function test_argument_transform_with_callback.<locals>.<lambda> at 0x7f0cb25b9da0>}
+
+    def __init__(
+        self,
+        param_decls: t.Sequence[str],
+        required: t.Optional[bool] = None,
+        **attrs: t.Any,
+    ) -> None:
+        if required is None:
+            if attrs.get("default") is not None:
+                required = False
+            else:
+                required = attrs.get("nargs", 1) > 0
+    
+        if "multiple" in attrs:
+            raise TypeError("__init__() got an unexpected keyword argument 'multiple'.")
+    
+>       super().__init__(param_decls, required=required, **attrs)
+E       TypeError: Parameter.__init__() got an unexpected keyword argument 'transform'
+
+src/click/core.py:2999: TypeError
+=========================== short test summary info ============================
+FAILED tests/test_feature.py::test_argument_transform - TypeError: Parameter....
+FAILED tests/test_feature.py::test_argument_transform_with_callback - TypeErr...
+2 failed in 0.12s

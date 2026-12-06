@@ -1,0 +1,15 @@
+{
+    "task": {
+        "path": "tasks\\click-feat-03-choice-aliases"
+    },
+    "trial_name": "click-feat-03-choice-aliases__WGcKyYx",
+    "trials_dir": "validation_logs\\03_nop\\2026-12-06__08-46-56",
+    "agent": {
+        "name": "nop"
+    },
+    "environment": {
+        "type": "docker",
+        "delete": false
+    },
+    "job_id": "bf8ba9c6-ae8c-40aa-a4bd-c22abc91b9a7"
+}

@@ -1,0 +1,18 @@
+{
+    "job_name": "2026-12-06__08-45-44",
+    "jobs_dir": "validation_logs\\02_nop",
+    "environment": {
+        "type": "docker",
+        "delete": false
+    },
+    "agents": [
+        {
+            "name": "nop"
+        }
+    ],
+    "tasks": [
+        {
+            "path": "tasks\\click-feat-02-option-deprecation"
+        }
+    ]
+}

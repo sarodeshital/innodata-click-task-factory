@@ -1,0 +1,12 @@
+{
+    "task": {
+        "path": "tasks\\click-feat-02-option-deprecation"
+    },
+    "trial_name": "click-feat-02-option-deprecation__otgBZj5",
+    "trials_dir": "validation_logs\\02_oracle\\2026-12-06__08-46-26",
+    "environment": {
+        "type": "docker",
+        "delete": false
+    },
+    "job_id": "7b569de3-0f98-410e-83fe-f5c502f0966a"
+}

@@ -1,0 +1,3 @@
+Agent 'oracle' does not declare an options_model; leftover kwargs are ignored
+Skipping image OS validation for hb__f4b77926e7f02479b0017c5896882fd5: docker inspect returned 1
+Collecting main service artifacts

@@ -1,0 +1,17 @@
+[
+  "tests/test_formatting.py::test_basic_functionality",
+  "tests/test_formatting.py::test_wrapping_long_options_strings",
+  "tests/test_formatting.py::test_wrapping_long_command_name",
+  "tests/test_formatting.py::test_formatting_empty_help_lines",
+  "tests/test_formatting.py::test_formatting_usage_error",
+  "tests/test_formatting.py::test_formatting_usage_error_metavar_missing_arg",
+  "tests/test_formatting.py::test_formatting_usage_error_metavar_bad_arg",
+  "tests/test_formatting.py::test_formatting_usage_error_nested",
+  "tests/test_formatting.py::test_formatting_usage_error_no_help",
+  "tests/test_formatting.py::test_formatting_usage_custom_help",
+  "tests/test_formatting.py::test_formatting_custom_type_metavar",
+  "tests/test_formatting.py::test_truncating_docstring",
+  "tests/test_formatting.py::test_truncating_docstring_no_help",
+  "tests/test_formatting.py::test_removing_multiline_marker",
+  "tests/test_formatting.py::test_global_show_default"
+]

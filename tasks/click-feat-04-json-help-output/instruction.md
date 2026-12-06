@@ -1,0 +1,1 @@
+Add a `HelpFormatter.write_json_summary()` helper returning structured JSON metadata for options and arguments. This method takes a sequence of rows (each containing a term and help text description) and serializes them into a JSON string using Python's standard `json` module. This allows programmatic extraction of option and argument descriptions from help formatters.

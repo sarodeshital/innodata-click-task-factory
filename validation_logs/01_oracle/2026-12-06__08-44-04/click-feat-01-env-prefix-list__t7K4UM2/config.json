@@ -1,0 +1,12 @@
+{
+    "task": {
+        "path": "tasks\\click-feat-01-env-prefix-list"
+    },
+    "trial_name": "click-feat-01-env-prefix-list__t7K4UM2",
+    "trials_dir": "validation_logs\\01_oracle\\2026-12-06__08-44-04",
+    "environment": {
+        "type": "docker",
+        "delete": false
+    },
+    "job_id": "41bea39e-852f-4eac-8d16-5603f2971a50"
+}

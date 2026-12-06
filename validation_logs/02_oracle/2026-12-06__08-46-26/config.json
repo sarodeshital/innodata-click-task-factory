@@ -1,0 +1,13 @@
+{
+    "job_name": "2026-12-06__08-46-26",
+    "jobs_dir": "validation_logs\\02_oracle",
+    "environment": {
+        "type": "docker",
+        "delete": false
+    },
+    "tasks": [
+        {
+            "path": "tasks\\click-feat-02-option-deprecation"
+        }
+    ]
+}

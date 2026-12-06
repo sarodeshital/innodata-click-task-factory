@@ -1,0 +1,12 @@
+{
+    "task": {
+        "path": "tasks\\click-feat-05-envvar-delimiter"
+    },
+    "trial_name": "click-feat-05-envvar-delimiter__8hiKbCy",
+    "trials_dir": "validation_logs\\05_oracle\\2026-12-06__08-49-18",
+    "environment": {
+        "type": "docker",
+        "delete": false
+    },
+    "job_id": "11085719-79f9-47b3-b3b8-64517e05f1c1"
+}

@@ -1,0 +1,13 @@
+{
+    "job_name": "2026-12-06__08-48-20",
+    "jobs_dir": "validation_logs\\04_oracle",
+    "environment": {
+        "type": "docker",
+        "delete": false
+    },
+    "tasks": [
+        {
+            "path": "tasks\\click-feat-04-json-help-output"
+        }
+    ]
+}

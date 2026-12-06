@@ -1,0 +1,4 @@
+[
+  "tests/test_feature.py::test_version_option_uppercase",
+  "tests/test_feature.py::test_version_option_default_case"
+]

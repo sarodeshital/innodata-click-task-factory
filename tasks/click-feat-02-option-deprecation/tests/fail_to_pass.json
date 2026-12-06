@@ -1,0 +1,5 @@
+[
+  "tests/test_feature.py::test_option_deprecated_flag",
+  "tests/test_feature.py::test_option_deprecated_message",
+  "tests/test_feature.py::test_option_not_deprecated"
+]
