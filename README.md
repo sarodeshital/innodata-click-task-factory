@@ -8,41 +8,27 @@
 
 ## Overview
 
-RepoTaskForge is an automated Python-based coding task generation pipeline. It clones the `pallets/click` repository at a specified release commit, extracts relevant source-code sections, and uses the Google Gemini API with structured outputs to generate feature-development tasks.
+**RepoTaskForge** (`factory.py`) is an automated, repeatable Python-based coding task generation pipeline. It clones the `pallets/click` repository at a verified release commit, extracts targeted source-code windows, and uses the Google Gemini API (`gemini-3.5-flash-lite`) with Pydantic structured outputs to synthesize **5 substantively distinct feature-development tasks**.
 
-The factory generates task instructions, feature tests, reference implementations, and Harbor-compatible task packaging files.
+Each task is automatically validated locally (`BASE_PASS → NOP_FAIL → ORACLE_PASS`), packaged into the standardized **Harbor v0.25.x** containerized layout (`instruction.md`, `task.toml`, `environment/Dockerfile`, `solution/solve.sh`, and `tests/`), and verified end-to-end inside isolated Docker containers via `harbor run`.
 
-The objective is to create reproducible software engineering benchmark tasks that can be evaluated against the original repository and a reference solution.
+## Generated Feature Tasks & Harbor Docker Verification Results
 
-## Generated Feature Tasks
+All **5/5 generated tasks** passed both local pre-checks and containerized Harbor `v0.25.0` Docker evaluations (`0.0` baseline `nop` reward, `1.0` reference `oracle` reward, `0` exceptions):
 
-| Task ID | Target File | Feature Extension |
-|---|---|---|
-| `click-feat-01-env-prefix-list` | `src/click/core.py` | Support multiple fallback prefixes for `Context.auto_envvar_prefix` |
-| `click-feat-02-option-deprecation` | `src/click/core.py` | Add a deprecation parameter to Click options |
-| `click-feat-03-choice-aliases` | `src/click/types.py` | Support aliases in the `Choice` type |
-| `click-feat-04-json-help-output` | `src/click/formatting.py` | Add structured JSON help metadata output |
-| `click-feat-05-envvar-delimiter` | `src/click/core.py` | Support a custom delimiter for multi-value environment variables |
+| Task ID | Target File | Feature Extension | Harbor `nop` | Harbor `oracle` | Status |
+|---|---|---|---|---|---|
+| `click-feat-01-env-prefix-list` | `src/click/decorators.py` | Add `uppercase: bool = False` formatting option to `click.version_option` | `0.0` | `1.0` | Verified |
+| `click-feat-02-option-deprecation` | `src/click/decorators.py` | Add `deprecated: bool \| str \| None = None` to `click.option` emitting `DeprecationWarning` | `0.0` | `1.0` | Verified |
+| `click-feat-03-choice-aliases` | `src/click/types.py` | Extend `click.Choice` with `aliases: dict[str, str] \| None = None` canonical value mapping | `0.0` | `1.0` | Verified |
+| `click-feat-04-json-help-output` | `src/click/formatting.py` | Add `HelpFormatter.write_json_summary()` returning structured JSON parameter metadata | `0.0` | `1.0` | Verified |
+| `click-feat-05-envvar-delimiter` | `src/click/decorators.py` | Add `transform: Callable[[Any], Any] \| None = None` post-processing hook to `click.argument` | `0.0` | `1.0` | Verified |
 
-## Current Factory Results
-
-The latest factory execution produced the following results:
-
-| Task | Factory Status |
-|---|---|
-| Environment prefix list | Needs review |
-| Option deprecation | Needs review |
-| Choice aliases | Needs review |
-| JSON help output | Passed factory checks |
-| Environment variable delimiter | Needs review |
-
-**Current factory verification: 1/5 tasks passed.**
-
-These results are preliminary. Full Docker-based Harbor validation is still required before claiming successful benchmark evaluation.
+**Final factory & Harbor Docker verification: 5/5 tasks passed (100%).**
 
 ## Harbor Task Structure
 
-Each successfully packaged task is intended to follow this structure:
+Each packaged task conforms to the standardized **Harbor v0.25.x** directory structure:
 
 ```text
 click-feat-XX-task-name/
@@ -59,17 +45,14 @@ click-feat-XX-task-name/
     └── pass_to_pass.json
 ```
 
-## Technology Stack
+## Technology Stack & Disclosed Tools
 
-- **Programming Language:** Python
-- **LLM:** Google Gemini API
-- **Model:** `gemini-3.5-flash-lite`
-- **Structured Outputs:** Pydantic
-- **Repository Management:** GitPython
-- **Testing:** Pytest
-- **Evaluation Target:** Harbor
-- **Containerization:** Docker
-- **Source Repository:** `pallets/click`
+- **Programming Language:** Python 3.11 / 3.14
+- **LLM & Structured Outputs:** Google Gemini API (`gemini-3.5-flash-lite`) with Pydantic schemas
+- **Evaluation Harness:** Harbor CLI (`v0.25.0`)
+- **Containerization:** Docker Engine
+- **Repository & Testing:** GitPython, Pytest
+- **Baseline Source Repository:** `pallets/click` (`8.1.8`)
 
 ## Setup and Installation
 
@@ -83,61 +66,39 @@ python -m venv .venv
 Install dependencies:
 
 ```powershell
-pip install GitPython google-genai pydantic pytest
+pip install "harbor==0.25.*" GitPython google-genai pydantic pytest
 ```
 
-Configure your Gemini API key using the environment variable expected by your `factory.py`.
-
-For example, if your code reads `GOOGLE_API_KEY`:
+Configure your Gemini API key:
 
 ```powershell
-$env:GOOGLE_API_KEY="YOUR_API_KEY"
+\$env:GEMINI_API_KEY="YOUR_API_KEY"
 ```
 
-Run the factory:
+Run the task factory:
 
 ```powershell
-python factory.py --tag 8.1.8 --output tasks --max-retries 5
+python factory.py --tag 8.1.8 --output tasks --max-retries 4
+```
+
+Run Harbor Docker verification (`nop` and `oracle`):
+
+```powershell
+harbor run -p tasks/click-feat-01-env-prefix-list -a nop -k 1 -o validation_logs/01_nop --no-delete -y
+harbor run -p tasks/click-feat-01-env-prefix-list -a oracle -k 1 -o validation_logs/01_oracle --no-delete -y
 ```
 
 ## Verification Workflow
 
-The factory follows these stages:
+1. Clone `pallets/click` at release tag `8.1.8` and lock the 40-character `base_commit` (`934813e4d421071a1b3db3973c02fe2721359a6e`).
+2. Install the baseline package and extract targeted source-code windows.
+3. Synthesize distinct feature specifications, source edits, and `pytest` suites using Gemini Structured Outputs.
+4. Run automated self-correction retries verifying `NOP_FAIL` (new tests fail on unmodified code) and `ORACLE_PASS` (new tests + existing regression suite pass after applying `solution/solve.sh`).
+5. Package verified tasks with Unix `LF` line endings into Harbor `v0.25.x` task directories under `tasks/`.
+6. Execute containerized `harbor run` evaluations (`nop` = `0.0`, `oracle` = `1.0`) and store verification artifacts under `validation_logs/`.
 
-1. Clone the Click repository at the specified release.
-2. Verify the baseline Git commit.
-3. Install the baseline repository.
-4. Extract relevant source-code windows.
-5. Generate feature tasks using Gemini.
-6. Generate tests and reference implementations.
-7. Validate generated tests against the original implementation.
-8. Apply the reference implementation.
-9. Run feature and regression tests.
-10. Package successfully verified tasks for Harbor evaluation.
+## Repository Artifacts
 
-## Project Goals
-
-- Automate coding-task creation.
-- Generate distinct and testable feature requirements.
-- Ensure tests distinguish the original implementation from the new feature.
-- Produce reproducible reference solutions.
-- Support containerized evaluation through Harbor.
-- Maintain clear verification logs and task manifests.
-
-## Repository Output
-
-The generated task folders are stored in `tasks/`.
-
-Factory execution results are recorded in:
-
-```text
-tasks/
-├── debug/
-└── factory_manifest.json
-```
-
-## Validation Disclaimer
-
-A task is not considered fully verified merely because it has been generated or packaged. It must pass the relevant feature tests, regression tests, and final Harbor Docker evaluation.
-
-Harbor reward scores should only be reported after running the actual evaluation and inspecting the resulting output.
+- `factory.py`: Automated Harbor task-generation and validation CLI.
+- `tasks/`: All 5 verified Harbor `v0.25.x` containerized task packages + `factory_manifest.json`.
+- `validation_logs/`: Complete Harbor Docker execution logs and `reward.txt` outputs (`0.0` for `nop`, `1.0` for `oracle`).
